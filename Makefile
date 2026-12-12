@@ -2,7 +2,9 @@
 -include \
 	aws/Makefile \
 	packer/Makefile \
-	okta/Makefile
+	okta/Makefile \
+	azure/Makefile \
+	gcp/Makefile
 
 export MAKE_PATH ?= $(shell pwd)
 export SELF ?= $(MAKE)
@@ -15,7 +17,9 @@ MAKE_FILES = \
 	${MAKE_PATH}/Makefile \
 	${MAKE_PATH}/aws/Makefile \
 	${MAKE_PATH}/packer/Makefile \
-	${MAKE_PATH}/okta/Makefile
+	${MAKE_PATH}/okta/Makefile \
+	${MAKE_PATH}/azure/Makefile \
+	${MAKE_PATH}/gcp/Makefile
 
 default:: $(DEFAULT_HELP_TARGET)
 	@exit 0

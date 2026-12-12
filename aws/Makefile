@@ -5,7 +5,7 @@ SHELL := /bin/bash
 .ONESHELL:
 
 upgrade ?= false
-region_code ?= use1
+aws_region_code ?= use1
 directory ?= $(@F)
 aws_workspace ?= $(aws_account)-$(directory)
 aws_account ?= management

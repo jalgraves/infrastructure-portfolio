@@ -10,6 +10,9 @@ refresh ?= false
 aws_account ?= management
 aws_sso_session ?= management
 okta_workspace ?= $(aws_sso_session)-$(region_code)-okta
+# Only use the tfvars file if it exists
+okta_tfvars_file = ${HOME}/tfvars/$(aws_account)/okta.tfvars
+okta_tfvars_arg = $(if $(wildcard $(aws_tfvars_file)),-var-file="$(okta_tfvars_file)",)
 
 ## Run terraform init on okta workspace
 okta/init:
@@ -23,26 +26,19 @@ okta/plan:
 	cd okta/ && \
 	export AWS_DEFAULT_PROFILE=$(aws_sso_session) && \
 	export TF_WORKSPACE=$(okta_workspace) && \
-	terraform plan -var-file="${HOME}/tfvars/$(aws_account)/okta.tfvars"
+	terraform plan $(okta_tfvars_arg) -refresh-only=$(refresh_only)
 
 ## Run terraform apply on okta workspace
 okta/apply:
 	cd okta/ && \
 		export AWS_DEFAULT_PROFILE=$(aws_sso_session) && \
 		export TF_WORKSPACE=$(okta_workspace) && \
-		terraform apply -var-file="${HOME}/tfvars/$(aws_account)/okta.tfvars" -refresh-only=$(refresh)
+		terraform apply $(okta_tfvars_arg) -refresh-only=$(refresh_only)
 
 ## Run terraform destroy on okta workspace
 okta/destroy:
 	cd okta/ && \
-		terraform destroy -var-file="${HOME}/tfvars/$(aws_account)/okta.tfvars"
-
-## Run terraform workspace select
-okta/workspace:
-	cd okta/ && \
-		export AWS_DEFAULT_PROFILE=$(aws_sso_session) && \
-		export TF_WORKSPACE=$(okta_workspace) && \
-		terraform workspace select $(okta_workspace)
+		terraform destroy $(okta_tfvars_arg)
 
 ## Run terraform providers lock on okta directory
 okta/lock: okta/init
@@ -50,3 +46,8 @@ okta/lock: okta/init
 		export AWS_DEFAULT_PROFILE=$(aws_sso_session) && \
 		export TF_WORKSPACE=$(okta_workspace) && \
 		terraform providers lock -platform=darwin_amd64 -platform=linux_amd64
+
+## List resources in terraform state for the currently initialized workspace. Example: make okta/state/list
+okta/state/list:
+	cd okta/ && \
+		terraform state list

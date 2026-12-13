@@ -18,6 +18,13 @@ gcp/plan/%:
 		export TF_WORKSPACE=$(gcp_workspace) && \
 		terraform plan -refresh-only=$(refresh_only)
 
+## Run terraform apply on gcp directory
+gcp/apply/%:
+	cd gcp/$(@F) && \
+		export TF_CLI_ARGS_plan="-compact-warnings" && \
+		export TF_WORKSPACE=$(gcp_workspace) && \
+		terraform apply -refresh-only=$(refresh_only)
+
 ## Run terraform providers lock on gcp directory
 gcp/lock/%:
 	cd gcp/$(@F) && \

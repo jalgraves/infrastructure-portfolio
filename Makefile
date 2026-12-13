@@ -4,7 +4,9 @@
 	packer/Makefile \
 	okta/Makefile \
 	azure/Makefile \
-	gcp/Makefile
+	gcp/Makefile \
+	ns1/Makefile \
+	github/Makefile
 
 export MAKE_PATH ?= $(shell pwd)
 export SELF ?= $(MAKE)
@@ -19,36 +21,20 @@ MAKE_FILES = \
 	${MAKE_PATH}/packer/Makefile \
 	${MAKE_PATH}/okta/Makefile \
 	${MAKE_PATH}/azure/Makefile \
-	${MAKE_PATH}/gcp/Makefile
+	${MAKE_PATH}/gcp/Makefile \
+	${MAKE_PATH}/ns1/Makefile \
+	${MAKE_PATH}/github/Makefile
 
 default:: $(DEFAULT_HELP_TARGET)
 	@exit 0
-
-
-asdf:
-	asdf plugin add terraform && \
-	asdf install terraform $(TF_VERSION) && \
-		asdf local terraform $(TF_VERSION)
 
 ## Install pre-commit hooks
 pre-commit/install:
 	pre-commit install --install-hooks --allow-missing-config -t pre-commit -t prepare-commit-msg
 
-## Install Homebrew
-brew/install:
-	[ ! -f "`which brew`" ] || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-
-## Setup project dependencies
-setup: brew/install brew/deps asdf pre-commit create_tfvars
-
-## Print terraform version
+## Print Terraform version
 version:
 	@echo $(TF_VERSION)
-
-brew/deps:
-	brew tap Homebrew/bundle
-	brew bundle
 
 ## Show available commands
 help:

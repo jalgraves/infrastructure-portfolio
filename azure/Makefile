@@ -12,12 +12,23 @@ azure/init/%:
 		export TF_WORKSPACE=$(azure_workspace) && \
 		terraform init -backend-config="workspaces/$(azure_workspace).hcl" -reconfigure -upgrade=$(upgrade)
 
+## Run terraform validate on azure directory
+azure/validate/%: azure/init/%
+	cd azure/$(directory) && terraform validate
+
 ## Run terraform plan on azure directory
 azure/plan/%:
 	cd azure/$(@F) && \
 		export TF_CLI_ARGS_plan="-compact-warnings" && \
 		export TF_WORKSPACE=$(azure_workspace) && \
 		terraform plan -refresh-only=$(refresh_only)
+
+## Run terraform apply on azure directory
+azure/apply/%:
+	cd azure/$(@F) && \
+		export TF_CLI_ARGS_plan="-compact-warnings" && \
+		export TF_WORKSPACE=$(azure_workspace) && \
+		terraform apply -refresh-only=$(refresh_only)
 
 ## Run terraform providers lock on azure directory
 azure/lock/%:

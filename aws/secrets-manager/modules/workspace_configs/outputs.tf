@@ -14,6 +14,8 @@ locals {
   workspaces = {
     identity-delegated-admin-secrets-manager = local.identity-delegated-admin-secrets-manager
     management-secrets-manager               = local.management-secrets-manager
+    production-use1-secrets-manager          = local.production-use1-secrets-manager
+    development-use1-secrets-manager         = local.development-use1-secrets-manager
   }
 }
 

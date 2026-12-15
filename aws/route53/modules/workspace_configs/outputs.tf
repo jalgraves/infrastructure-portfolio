@@ -12,8 +12,8 @@ variable "workspace" {
 
 locals {
   workspaces = {
-    api-euw1-route53 = local.api-euw1-route53
-    api-use1-route53 = local.api-use1-route53
+    development-use1-route53 = local.development-use1-route53
+    production-use1-route53  = local.production-use1-route53
   }
 }
 

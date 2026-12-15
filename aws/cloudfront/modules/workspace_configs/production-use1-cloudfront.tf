@@ -12,7 +12,7 @@ locals {
     sites = {
       jalgraves = {
         domain      = "jalgraves.com"
-        bucket_name = "jalgraves-production-use1-cloudfront-static-site"
+        bucket_name = "jalgraves-use1-static-site-qufitpog"
       }
     }
   }

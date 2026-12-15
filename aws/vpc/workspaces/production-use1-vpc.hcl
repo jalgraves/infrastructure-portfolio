@@ -1,3 +1,2 @@
-key    = "vpc/api-use1.tfstate"
-bucket = "api-use1-terraform-remote-state-q5pledlx"
+key    = "vpc/production-use1.tfstate"
 region = "us-east-1"

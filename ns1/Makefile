@@ -10,6 +10,17 @@ refresh ?= false
 aws_account ?= management
 aws_sso_session ?= management
 ns1_workspace ?= $(aws_sso_session)-$(region_code)-ns1
+# Only use the tfvars file if it exists
+ns1_tfvars_file = ${HOME}/tfvars/$(aws_account)/ns1.tfvars
+ns1_tfvars_arg = $(if $(wildcard $(aws_tfvars_file)),-var-file="$(ns1_tfvars_filens1)",)
+
+ifeq ($(aws_account),production-use1)
+remote_state_bucket = $(PRODUCTION_USE1_TERRAFORM_REMOTE_STATE_BUCKET)
+else ifeq ($(aws_account),development-use1)
+remote_state_bucket = $(DEVELOPMENT_USE1_TERRAFORM_REMOTE_STATE_BUCKET)
+else
+remote_state_bucket = $(if $(aws_account),$(aws_account)-terraform-remote-state,)
+endif
 
 ## Run terraform init on ns1 workspace
 ns1/init:
@@ -23,19 +34,19 @@ ns1/plan:
 	cd ns1/ && \
 	export AWS_DEFAULT_PROFILE=$(aws_sso_session) && \
 	export TF_WORKSPACE=$(ns1_workspace) && \
-	terraform plan -var-file="${HOME}/tfvars/$(aws_account)/ns1.tfvars"
+	terraform plan $(ns1_tfvars_arg) -refresh-only=$(refresh_only)
 
 ## Run terraform apply on ns1 workspace
 ns1/apply:
 	cd ns1/ && \
 		export AWS_DEFAULT_PROFILE=$(aws_sso_session) && \
 		export TF_WORKSPACE=$(ns1_workspace) && \
-		terraform apply -var-file="${HOME}/tfvars/$(aws_account)/ns1.tfvars" -refresh-only=$(refresh)
+		terraform apply $(ns1_tfvars_arg) -refresh-only=$(refresh)
 
 ## Run terraform destroy on ns1 workspace
 ns1/destroy:
 	cd ns1/ && \
-		terraform destroy -var-file="${HOME}/tfvars/$(aws_account)/ns1.tfvars"
+		terraform destroy $(ns1_tfvars_arg)
 
 ## Run terraform validate on ns1 directory
 ns1/validate: ns1/init

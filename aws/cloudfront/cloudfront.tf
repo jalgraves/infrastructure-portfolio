@@ -28,7 +28,7 @@ resource "aws_cloudfront_distribution" "this" {
   http_version        = "http2and3"
 
   origin {
-    domain_name              = aws_s3_bucket.this[each.key].bucket_regional_domain_name
+    domain_name              = data.aws_s3_bucket.this[each.key].bucket_regional_domain_name
     origin_id                = "S3-${each.key}"
     origin_access_control_id = aws_cloudfront_origin_access_control.this[each.key].id
   }
@@ -79,7 +79,7 @@ resource "aws_cloudfront_distribution" "this" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate.this[each.key].arn
+    acm_certificate_arn      = data.aws_acm_certificate.this[each.key].arn
     minimum_protocol_version = "TLSv1.2_2021"
     ssl_support_method       = "sni-only"
   }

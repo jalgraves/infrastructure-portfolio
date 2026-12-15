@@ -10,12 +10,12 @@ terraform {
   }
 }
 
-variable "ns1_apikey" {
+variable "api_key" {
   description = "NS1 API Key"
   type        = string
 }
 
 provider "ns1" {
-  apikey                 = var.ns1_apikey
+  apikey                 = var.api_key
   rate_limit_parallelism = 60
 }

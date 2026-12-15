@@ -7,7 +7,7 @@ resource "aws_secretsmanager_secret" "this" {
     for item in flatten([
       for repo_name, repo in local.configs.github_repos : [
         for secret_name, secret in repo.secrets : {
-          secret_name             = secret_name
+          secret_name             = "${repo_name}/${secret_name}"
           description             = secret.description
           repo_name               = repo_name
           tags                    = secret.tags
@@ -23,12 +23,30 @@ resource "aws_secretsmanager_secret" "this" {
   tags                    = each.value.tags
 }
 
+resource "aws_secretsmanager_secret_policy" "this" {
+  for_each = {
+    for item in flatten([
+      for repo_name, repo in local.configs.github_repos : [
+        for secret_name, secret in repo.secrets : {
+          secret_name = "${repo_name}/${secret_name}"
+          repo_name   = repo_name
+          policy      = try(secret.policy, null)
+        } if secret.enabled && try(secret.policy, null) != null
+      ]
+    ])
+    : "${item.repo_name}:${item.secret_name}" => item
+  }
+
+  secret_arn = aws_secretsmanager_secret.this[each.key].arn
+  policy     = jsonencode(each.value.policy)
+}
+
 resource "aws_secretsmanager_secret_version" "default" {
   for_each = {
     for item in flatten([
       for repo_name, repo in local.configs.github_repos : [
         for secret_name, secret in repo.secrets : {
-          secret_name    = secret_name
+          secret_name    = "${repo_name}/${secret_name}"
           repo_name      = repo_name
           default_values = secret.default_values
         } if secret.enabled

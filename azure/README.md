@@ -1,5 +1,12 @@
 # Microsoft Azure
 
+### Requirements
+
+- Install Azure CLI (OS X)
+
+    `brew install azure-cli`
+
+
 ## Azure regions mapping list
 
 | Region name | AZ CLI name | Short notation | Internal terraform notation | Paired region | Suggested data location |

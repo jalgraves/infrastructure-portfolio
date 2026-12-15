@@ -5,7 +5,7 @@
 module "vpc" {
   # Creates a VPC with the specified configuration, including IPv4 and IPv6 settings,
   # availability zones, subnets, and route tables
-  source = "./modules/vpc"
+  source = "git::https://github.com/JalGravesInc/terraform-aws-vpc?ref=1b765baa0eda552c20f1fbaaa31fb068db6d17ec"
 
 
   for_each = {
